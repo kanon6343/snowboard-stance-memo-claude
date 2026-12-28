@@ -24,6 +24,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 待機中に別の更新が入るため、起動時のSHAではなく実行開始時のブランチ先端を使う。
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,7 +52,8 @@ jobs:
         run: |
           git config user.name "snow-report-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add snow
+          # 道路AIの出力は別ワークフローが管理する。
+          git add -- snow/index.html snow/latest.json snow/archive snow/data
           if git diff --cached --quiet; then
             echo "変更なし"
             exit 0
