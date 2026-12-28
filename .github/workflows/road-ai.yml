@@ -32,6 +32,10 @@ jobs:
       MODEL: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 待機中に別の更新が入るため、起動時のSHAではなく実行開始時のブランチ先端を使う。
+          ref: ${{ github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
